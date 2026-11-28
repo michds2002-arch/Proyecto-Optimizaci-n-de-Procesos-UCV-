@@ -1,4 +1,4 @@
-import matplotlib.pyplot as plt
+y copia esto otra vez import matplotlib.pyplot as plt
 import streamlit as st
 
 from prueba import (
@@ -14,6 +14,11 @@ from prueba import (
     parametros_base,
     resolver_optimizacion_hds,
 )
+
+
+def aplicar_formato_ppm(valor):
+    return f"{valor:.2e}" if 0 < abs(valor) < 0.001 else f"{valor:.4f}"
+
 
 # ==============================================================================
 # CONFIGURACIÓN VISUAL Y ESTILO GIRLY
@@ -68,7 +73,7 @@ flujo_masico = st.sidebar.number_input(
     step=2500.0,
 )
 azufre_alim = st.sidebar.number_input(
-    "Azufre entrada $S_{\\mathrm{in}}$ ($\\text{ppm}$)",
+    "Azufre entrada $S_{\\text{in}}$ ($\\text{ppm}$)",
     min_value=100.0,
     max_value=1500.0,
     value=float(parametros_base["S_in"]),
@@ -245,7 +250,7 @@ if len(pareto_list) >= 2 and knee_sol is not None:
                     "Perfil": item["Perfil"],
                     "T_in (K)": round(item["datos"]["T_in"], 2),
                     "eps": round(item["datos"]["epsilon"], 3),
-                    "S_out (ppm)": round(item["datos"]["S_out"], 3),
+                    "S_out (ppm)": aplicar_formato_ppm(item["datos"]["S_out"]),
                     "Q (kW)": round(item["datos"]["Q_kW"], 2),
                 }
                 for item in puntos_destacados
