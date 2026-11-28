@@ -1,4 +1,4 @@
-y copia esto otra vez import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt
 import streamlit as st
 
 from prueba import (
